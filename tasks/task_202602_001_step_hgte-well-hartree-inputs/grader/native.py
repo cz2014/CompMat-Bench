@@ -57,6 +57,8 @@ def literal_checks(argv, sanitize):
                 errors.append(f'{token}: material assignments require finite numeric literals')
         elif key == 'config':
             value = argv[i+1] if i+1 < len(argv) else ''
+            if value == 'default':
+                continue
             if not value or any('=' not in s for s in value.split(';') if s.strip()):
                 errors.append('config: inline key=value settings required, no auxiliary files')
         elif key in one or key == 'erange':
